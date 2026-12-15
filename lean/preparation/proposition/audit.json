@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原刊点名的 k=2 纳入量化范围。k=1 是同段已知情形。若计入 k=0，中心二项式系数的整数性已给出整除。",
+      "clause": "fixed-shift",
+      "conclusion": "对每个允许的 k 分别要求无穷多个见证 n，见证集合可以随着已固定的平移量改变。",
+      "definitions": "平移量 k 是阶乘参数 n+k 的整数增量。允许的整数 k≥2 与 Lean 的自然数 k 满足 2≤k 对应。",
+      "dependencies": "此条对照 EGRS75 第 90 页和冻结 Lean 第 4 行，固定 Formal Conjectures 的 727.lean 第 32–38 行提供同范围索引。",
+      "hypotheses": "冻结稿明确在选择 n 前固定 k，规定 n≥1 且整除处于自然数中。Lean 分别在外层前提和内层集合给出两项范围。",
+      "nonvacuity": "k=2 就是满足下界的具体取值，且其结论要求一个无穷集合，任意有限的示例集合都无法满足它。",
+      "quantifiers": "原刊先说 for every k，再说 infinitely many integers n。冻结稿第 5、17、35、43 行和 Lean 第 4–5 行保留这个顺序。",
+      "scope_and_credit": "Erdős、Graham、Ruzsa 和 Straus 获原问署名。Balakran 的 k=1 结论保留为已知背景，主问照索引限定在 k≥2。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 在 Lean 中被显式排除。原刊所用阶乘允许零，但此处右侧为 1 而左侧至少为 4，零本来就不合格。",
+      "clause": "infinitely-many-positive-indices",
+      "conclusion": "集合无穷表示存在任意大的合格指标。中文的无穷多个和英文的 infinitely many 均落实到这个结论。",
+      "definitions": "Set.Infinite 作用于由性质筛出的自然数集合，0<n 在集合谓词中表示正整数，并与整除条件取合取。",
+      "dependencies": "Lean 第 5 行使用 Mathlib 的 Set.Infinite 和 Nat.factorial。关于去掉零的数学核对只用自然数阶乘及有限性的基本性质。",
+      "hypotheses": "固定任意 k≥2 后，只有满足 0<n 和阶乘整除的 n 才进入见证集合，两项条件同时作用于同一个 n。",
+      "nonvacuity": "正性筛掉至多一个指标，保留无穷性这一要求。固定 k 后，任意有限上界以内的合格指标都不足以完成结论。",
+      "quantifiers": "冻结中文第 35 行和英文第 5 行均要求无穷多个正整数 n。Lean 第 5 行将 Set.Infinite 置于对固定 k 的结论。",
+      "scope_and_credit": "EGRS75 第 90 页给出无穷性要求。此条记录冻结题对整数指标的正性和无穷性，适用于量化范围内每个 k。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 k=2 时得到 ((n+2)!)² 整除 (2n)!，正是原刊点名的情形。取 n=0 时右侧仅为 1。",
+      "clause": "symmetric-factorial-square",
+      "conclusion": "取 ((n+k)!)² 为除数、(2n)! 为被除数。双语显示的 ∣ 与 Lean 的 ∣ 保持相同方向和平方位置。",
+      "definitions": "左侧是 Nat.factorial (n+k) 的平方，相当于原刊分母的两个相同阶乘。右侧是 Nat.factorial (2*n)。",
+      "dependencies": "对照印刷第 90 页图像判定分母括号范围，以冻结稿第 7、37 行和 Lean 第 5 行核对运算顺序与整除关系。",
+      "hypotheses": "n≥1、k≥2 使两侧阶乘都是正整数。原刊的分母为正，整数商条件可直接转成自然数整除。",
+      "nonvacuity": "平方整除对正整数也施加实质限制。例如 k=2、n=1 时左侧是 36，右侧是 2，该指标不在见证集合中。",
+      "quantifiers": "原刊的整数商条件对每个固定 k 的每个见证 n 分别求值，目标以满足该整除谓词的整组指标表达无穷性。",
+      "scope_and_credit": "EGRS75 猜想使用两份相同的 (n+k)!。同段已有的不对称乘积含 (n+1)! 与 (n+k)!，作为另一个结论保存。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=2 时 P=(n+1)(n+2)，两项乘积整体平方。若代入已知 k=1，这一重写得到 (n+1)²∣C(2n,n)。",
+      "clause": "central-binomial-equivalence",
+      "conclusion": "((n+k)!)²∣(2n)! 等价于 P²∣B。冻结稿第 9、39 行解释了 Lean 第 5 行的同一整除关系。",
+      "definitions": "令 P=(n+1)⋯(n+k)，B=C(2n,n)。两条恒等式为 (n+k)!=n!P 和 (2n)!=(n!)²B。",
+      "dependencies": "依赖阶乘的分段乘法、中心二项式系数的阶乘恒等式和自然数中正因子的消去律。Lean 直接储存阶乘表述。",
+      "hypotheses": "自然数 n 和 k 确定阶乘及长度为 k 的正整数连乘积。公因子 (n!)² 为正，可在自然数整除中消去。",
+      "nonvacuity": "逐点等价保持相同的见证集合及其无穷性。平方要求对每个相关素数达到 P 对应重数的两倍。",
+      "quantifiers": "因子重写对每对允许的 k、n 逐点成立，因而对每个固定 k 的无穷性要求与原式完全对应。",
+      "scope_and_credit": "Pomerance A47 第 1 页定理 1、式 (1.1) 给出 P∣B 的密度一结果。本题的 P²∣B 需要更高的素因数重数下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原刊在末句点名 k=2，在同段把 k=1 归功于 Balakran。两项的位置都可在印刷第 90 页原段查到。",
+      "clause": "shift-one-and-shift-two",
+      "conclusion": "Land 的 Erdos727.erdos727_k2 展开后完整给出 k=2 的肯定方向。全称冻结目标仍要求所有 k≥2 的肯定结论。",
+      "definitions": "k=1 与 k=2 分别将同一个对称阶乘平方中的 n+k 换成 n+1 与 n+2，并保持相同的被除数 (2n)!。",
+      "dependencies": "Land 固定提交的 Final.lean 第 17 行调用 k2_of_mertensAP 与 mertensAP_210，目标在 FormalConjectures.lean 第 24–26 行展开。",
+      "hypotheses": "Lean 对 k=2 的实例只需满足 2≤2。Land 的固定 k=2 命题省写 0<n，而 n=0 由于 4∤1 自动排除。",
+      "nonvacuity": "点名的 k=2 子问含完整的无限性要求。Land 的 k=3 结论经 ((n+2)!)² 整除 ((n+3)!)² 可保留同一无穷见证集。",
+      "quantifiers": "外层量化包含 k=2。将 k 取为 2 后仍要求无穷多个正整数 n，历史已解的 k=1 由题面单独交代。",
+      "scope_and_credit": "Balakran 负责已知 k=1。Land 的固定声明覆盖 k=2、3，作者构建记录与本次语义覆盖审核分别有其证据范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ed1793d844696690f4ac769436a7216bb1248c2c070750d6c5dca473d005f64b",
+  "repository": "lean4human/L4H-20261215-001018-8BC0-ShiftedFactorialSquaresDivideDoubledFactorialsInfinitelyOften",
+  "reviewer_operation": "site-review-DrgoPVbJgoXuMHXsmH-biXMtHsFdADzyi4Rcy6NUd5w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接读 EGRS75 第 90 页图像并对照 PDF 和第 92 页 [1]。该段末句的完整内容是对每个固定平移量要求无穷多次对称整除。k=1 在同段已知，因此保留 k≥2 捕捉全部待答内容。整数 n 的阶乘语境为非负范围，正性约束至多去掉 n=0，且此点本来就不满足 k≥2 的式子。冻结 Lean 的肯定证明回答原问，否证则给出一个固定平移量只有有限多个见证。",
+  "source_digest": "14d488457eaee7ab63a062bbbb25ec9a5a56d53ace80fb0eacd4d4ee5f65b75e",
+  "target_id": "proposition"
+}
