@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-001018-8BC0-ShiftedFactorialSquaresDivideDoubledFactorialsInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "77919ae6ededac5dbb30c9cc117af308dabcc3a31c89ce889e54973b9ea98221",
+      "source": {
+        "revision": "b714bda944901340ac76daf2252769246c9a69aa",
+        "path": "README.md",
+        "sha256": "f31eeb3edeb10dd2dc917f277d7a3b7bc3d4cb20a177f2cee9b3ab40e4e8107d",
+        "authors": [
+          "Paul Erdős",
+          "Ronald Graham",
+          "Imre Ruzsa",
+          "Ernst Straus"
+        ],
+        "locator": "Printed page 90, last sentence of the paragraph beginning “Before closing the paper”. Erdős Problem 727.",
+        "prior_credit": "Balakran proved the symmetric shift-one case in 1929. The 1975 paper records the asymmetric case. Açıkgöz formalized both results. Pomerance proved the density-one result for one copy of the forward product. Land's September 2026 manuscript and Lean development address shifts two and three."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every fixed integer $k\\ge 2$, are there infinitely many positive integers $n$ for which\n$$\n((n+k)!)^2\\mid (2n)! \\, ?\n$$\nEquivalently, does the square of $(n+1)(n+2)\\cdots(n+k)$ divide $\\binom{2n}{n}$ for infinitely many $n$ for each such $k$? The source reports the case $k=1$ as known and explicitly asks about $k=2$.",
+          "title": "Erdős Problem 727 on divisibility by squares of shifted factorials",
+          "value": "A proof would show that the central binomial coefficient supplies twice the required multiplicity of every prime in a fixed block of consecutive factors for arbitrarily large indices. A disproof would identify a fixed block length for which that divisibility occurs only finitely often."
+        },
+        "zh": {
+          "statement": "对每个固定整数 $k\\ge 2$，是否存在无穷多个正整数 $n$ 使\n$$\n((n+k)!)^2\\mid (2n)! \\, ?\n$$\n等价地，对每个这样的 $k$，是否有无穷多个 $n$，使 $(n+1)(n+2)\\cdots(n+k)$ 的平方整除 $\\binom{2n}{n}$？原文记载 $k=1$ 已有证明，并明确点名 $k=2$。",
+          "title": "Erdős 第 727 题：平移阶乘平方的整除性猜想",
+          "value": "肯定解答将表明，对每个固定长度的向前连续整数块，可以在任意大的指标处，使中心二项式系数所含的每个相关素数的重数达到连乘积中所需重数的两倍。否证则会给出一个固定长度，使这种整除只出现有限次。"
+        }
+      }
+    }
+  }
 }
