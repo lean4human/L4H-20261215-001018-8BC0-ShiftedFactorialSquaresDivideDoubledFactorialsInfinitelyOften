@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "77919ae6ededac5dbb30c9cc117af308dabcc3a31c89ce889e54973b9ea98221",
-      "source": {
-        "revision": "998f510028df00f074170a8a7318b3ae597a103d",
-        "path": "README.md",
-        "sha256": "14d488457eaee7ab63a062bbbb25ec9a5a56d53ace80fb0eacd4d4ee5f65b75e",
-        "authors": [
-          "Paul Erdős",
-          "Ronald Graham",
-          "Imre Ruzsa",
-          "Ernst Straus"
-        ],
-        "locator": "Printed page 90, last sentence of the paragraph beginning “Before closing the paper”. Erdős Problem 727.",
-        "prior_credit": "Balakran proved the symmetric shift-one case in 1929. The 1975 paper records the asymmetric case. Açıkgöz formalized both results. Pomerance proved the density-one result for one copy of the forward product. Land's September 2026 manuscript and Lean development address shifts two and three."
-      },
       "reading": {
         "en": {
           "statement": "For every fixed integer $k\\ge 2$, are there infinitely many positive integers $n$ for which\n$$\n((n+k)!)^2\\mid (2n)! \\, ?\n$$\nEquivalently, does the square of $(n+1)(n+2)\\cdots(n+k)$ divide $\\binom{2n}{n}$ for infinitely many $n$ for each such $k$? The source reports the case $k=1$ as known and explicitly asks about $k=2$.",
@@ -38,7 +23,46 @@
           "title": "Erdős 第 727 题：平移阶乘平方的整除性猜想",
           "value": "肯定解答将表明，对每个固定长度的向前连续整数块，可以在任意大的指标处，使中心二项式系数所含的每个相关素数的重数达到连乘积中所需重数的两倍。否证则会给出一个固定长度，使这种整除只出现有限次。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "主问中的最小平移是 k=2，原刊明确点名。k=1 已由 Balakran 处理。若允许 n=0，(k!)²≥4 无法整除 0!=1。",
+        "correspondence": {
+          "conclusion": "对每个允许的 k，满足 ((n+k)!)²∣(2n)! 的正整数 n 构成无穷集合。平方落在左侧移位阶乘上。",
+          "correspondence": "用 (n+k)!=n!P 和 (2n)!=(n!)²·C(2n,n) 约去正因子 (n!)²，保持平方、整除方向及每个 k 的相同见证集合。",
+          "definitions": "Nat.factorial 对应自然数阶乘。设 P 为从 n+1 到 n+k 的连乘积，中心二项式系数按 (2n)!/(n!)² 计算。",
+          "hypotheses": "k 是先固定的整数，且 k≥2。对这个 k 寻找正整数 n。Lean 中 k、n 属于 ℕ，并在集合内显式要求 0<n。",
+          "reviewer": "site-review-DrgoPVbJgoXuMHXsmH-biXMtHsFdADzyi4Rcy6NUd5w",
+          "scope": "原刊同段给出已知 k=1 和不对称结果。后续引用中，Pomerance 只覆盖乘积一次幂，Land 的肯定端点覆盖 k=2、3。冻结范围是全部 k≥2。",
+          "source_statement": "EGRS75 印本第 90 页、PDF 第 8 页，Before closing the paper 段末句要求对每个固定 k，有无穷多个整数 n 使 (2n)! 除以两个相同的 (n+k)! 的乘积为整数，并点名 k=2。"
+        },
+        "dependencies": "数学等价性用阶乘拆分、中心二项式系数的整数恒等式和正因子约分。冻结目标只导入 Mathlib。上游已知变体用于归功和范围说明。",
+        "domains": "对 k≥2 的整数约束与 Lean 自然数范围一致。正整数 n 对应于自然数中满足 0<n 的元素。",
+        "evidence": {
+          "audit_sha256": "67b4527fa91484f481de41293721883f3088aeb082c2ad3d12d6cd4d4c3be712",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ed1793d844696690f4ac769436a7216bb1248c2c070750d6c5dca473d005f64b"
+        },
+        "nonvacuity": "平移量二满足前提。每个固定 k 都要求一个无穷集合，等价于对任意上界仍能找到更大的正整数见证。",
+        "preparer": "site-publication-998f510028df00f074170a8a7318b3ae597a103d",
+        "reviewer": "site-review-DrgoPVbJgoXuMHXsmH-biXMtHsFdADzyi4Rcy6NUd5w",
+        "source_sha256": "14d488457eaee7ab63a062bbbb25ec9a5a56d53ace80fb0eacd4d4ee5f65b75e",
+        "target_digest": "77919ae6ededac5dbb30c9cc117af308dabcc3a31c89ce889e54973b9ea98221"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald Graham",
+          "Imre Ruzsa",
+          "Ernst Straus"
+        ],
+        "locator": "Printed page 90, last sentence of the paragraph beginning “Before closing the paper”. Erdős Problem 727.",
+        "path": "README.md",
+        "prior_credit": "Balakran proved the symmetric shift-one case in 1929. The 1975 paper records the asymmetric case. Açıkgöz formalized both results. Pomerance proved the density-one result for one copy of the forward product. Land's September 2026 manuscript and Lean development address shifts two and three.",
+        "revision": "998f510028df00f074170a8a7318b3ae597a103d",
+        "sha256": "14d488457eaee7ab63a062bbbb25ec9a5a56d53ace80fb0eacd4d4ee5f65b75e"
+      },
+      "state": "ready",
+      "target_digest": "77919ae6ededac5dbb30c9cc117af308dabcc3a31c89ce889e54973b9ea98221"
     }
   }
 }
